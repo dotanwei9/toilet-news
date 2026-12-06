@@ -1,18 +1,22 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe3</title></head><body><pre id="o" style="white-space:pre-wrap;font-size:11px">running…</pre><script>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe4</title></head><body><pre id="o" style="white-space:pre-wrap;font-size:11px">running…</pre><script>
 const out=[];const P=(...a)=>{out.push(a.join(' '));document.getElementById('o').textContent=out.join('\n');};
-const J=async u=>{const r=await fetch(u);return r.json();};
+const J=async u=>{const r=await fetch(u);const t=await r.text();try{return JSON.parse(t)}catch(e){return {raw:t.slice(0,100)}}};
+const T='https://www.thesportsdb.com/api/v1/json/123/';
 (async()=>{
-try{const d=await J('https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/83/schedule');const e=d.events||[];P('ESPN all/83 events',e.length,'keys',Object.keys(e[0]||{}).join(','));const x=e[e.length-1]||{};P('ev.league',JSON.stringify(x.league||null).slice(0,200));P('ev.seasonType',JSON.stringify(x.seasonType||null).slice(0,150));const c=(x.competitions||[])[0]||{};P('comp keys',Object.keys(c).join(','));P('competitor0',JSON.stringify((c.competitors||[])[0]||{}).slice(0,500));P('status',JSON.stringify(c.status||{}).slice(0,200));P('leagues in sched',[...new Set(e.map(v=>v.league&&(v.league.slug||v.league.abbreviation)))].join('|'));
-const f=await J('https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/83/schedule?fixture=true');P('fixtures',(f.events||[]).length, (f.events||[]).slice(0,2).map(v=>v.date+' '+v.name+' '+JSON.stringify(v.league&&v.league.slug)).join(' || '));}catch(err){P('espn ERR',err)}
-try{const d=await J('https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/524/schedule');const e=d.events||[];P('ESPN all/524',e.length,[...new Set(e.map(v=>(v.league&&v.league.slug)+':'+v.date.slice(0,7)))].slice(-12).join('|'));}catch(err){P('524 ERR',err)}
-try{const d=await J('https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/212/schedule');const e=d.events||[];P('ESPN all/212 URU',e.length,e.slice(-4).map(v=>v.date.slice(0,10)+' '+v.name+' '+(v.league&&v.league.slug)).join(' | '));}catch(err){P('212 ERR',err)}
-try{const s=await J('https://site.api.espn.com/apis/v2/sports/soccer/uefa.nations/standings');P('nations children',(s.children||[]).length,(s.children||[]).slice(0,3).map(c=>c.name).join('|'));}catch(err){P('nat ERR',err)}
-try{const l=await J('https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?c=Israel&s=Soccer');P('TSDB isr soccer',(l.countries||[]).map(x=>x.idLeague+':'+x.strLeague+':'+x.strCurrentSeason).join(' | '));}catch(err){P('tsdb ERR',err)}
-try{const b=await J('https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=4474&s=2026-2027');const e=b.events||[];P('TSDB bb season events',e.length,'keys',Object.keys(e[0]||{}).join(','));P('bb sample',JSON.stringify(e[0]).slice(0,600));P('bb teams',[...new Set(e.map(v=>v.strHomeTeam))].join('|'));P('bb last dates',e.slice(-3).map(v=>v.dateEvent+' '+v.strEvent+' '+v.intHomeScore+'-'+v.intAwayScore).join(' || '));}catch(err){P('bb ERR',err)}
-try{const g=await J('https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games?teamCode=TEL');const a=g.data||[];P('EL TEL games',a.length,'keys',Object.keys(a[0]||{}).join(','));P('EL sample',JSON.stringify(a[0]).slice(0,900));}catch(err){P('EL ERR',err)}
-try{const g=await J('https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games');P('EL all games',(g.data||[]).length);}catch(err){P('ELall ERR',err)}
-try{const c=await J('https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/clubs');P('EL clubs',(c.data||[]).map(x=>x.code+':'+x.abbreviatedName).join(' | '));}catch(err){P('ELc ERR',err)}
-try{const n=await J('https://site.api.espn.com/apis/v2/sports/basketball/nba/standings');P('NBA stand children',(n.children||[]).map(c=>c.name+':'+(c.standings.entries||[]).length).join('|'));}catch(err){P('nba ERR',err)}
-P('DONE');
-})();
+for(const [k,u] of Object.entries({
+ tab4644:T+'lookuptable.php?l=4644&s=2026-2027',
+ tab4474:T+'lookuptable.php?l=4474&s=2026-2027',
+ s_mta:T+'searchteams.php?t=Maccabi%20Tel%20Aviv',
+ s_hta:T+'searchteams.php?t=Hapoel%20Tel%20Aviv',
+ s_bei:T+'searchteams.php?t=Beitar%20Jerusalem',
+ s_eli:T+'searchteams.php?t=Elitzur%20Netanya',
+ s_isrbb:T+'searchteams.php?t=Israel',
+})){try{const d=await J(u);if(d.table!==undefined)P(k,'rows',(d.table||[]).length,JSON.stringify((d.table||[])[0]||null).slice(0,300));else if(d.teams!==undefined)P(k,(d.teams||[]).map(t=>t.idTeam+':'+t.strTeam+':'+t.strSport+':'+t.strLeague).join(' | '));else P(k,JSON.stringify(d).slice(0,200));}catch(e){P(k,'ERR',e)}}
+try{const d=await J(T+'eventslast.php?id=136065');P('last bbMTA',(d.results||d.events||[]).length,JSON.stringify(d).slice(0,200));}catch(e){P('last ERR',e)}
+try{const d=await J(T+'eventsnext.php?id=136065');P('next bbMTA',(d.events||[]).length);}catch(e){P('next ERR',e)}
+try{const d=await J(T+'eventspastleague.php?id=4644');P('past 4644',(d.events||[]).length,(d.events||[]).slice(0,3).map(v=>v.dateEvent+' '+v.strEvent+' '+v.intHomeScore+'-'+v.intAwayScore+' id'+v.idHomeTeam+'/'+v.idAwayTeam).join(' || '));}catch(e){P('past ERR',e)}
+try{const d=await J('https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/212/schedule?fixture=true');P('URU fixtures',(d.events||[]).length,(d.events||[]).slice(0,3).map(v=>v.date.slice(0,10)+' '+v.name+' '+v.league.slug).join(' | '));const p=await J('https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/212/schedule?season=2026');P('URU 2026',(p.events||[]).length,(p.events||[]).slice(-4).map(v=>v.date.slice(0,10)+' '+v.name+' '+v.league.slug).join(' | '));}catch(e){P('uru ERR',e)}
+try{const d=await J('https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/461/schedule');P('ISR',(d.events||[]).length,(d.events||[]).slice(-4).map(v=>v.date.slice(0,10)+' '+v.name+' '+v.league.slug).join(' | '));}catch(e){P('isr ERR',e)}
+try{const d=await J('https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/1037/schedule');P('HTA espn',(d.events||[]).length);}catch(e){P('hta ERR',e)}
+P('DONE');})();
 </script></body></html>
