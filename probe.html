@@ -1,10 +1,13 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe5</title></head><body><pre id="o" style="white-space:pre-wrap;font-size:11px">running…</pre><script>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe6</title></head><body><pre id="o" style="white-space:pre-wrap;font-size:11px">running…</pre><script>
 const out=[];const P=(...a)=>{out.push(a.join(' '));document.getElementById('o').textContent=out.join('\n');};
 const B='https://webws.365scores.com/web/';const Q='appTypeId=5&langId=2&timezoneName=Asia/Jerusalem&userCountryId=6';
-const J=async u=>{const r=await fetch(u);const t=await r.text();try{return {s:r.status,j:JSON.parse(t)}}catch(e){return {s:r.status,raw:t.slice(0,150)}}};
+const J=async u=>{const r=await fetch(u);return r.json();};
 (async()=>{
-for(const q of ['מכבי תל אביב','ברצלונה','אליצור נתניה','ישראל']){try{const d=await J(B+'search/?'+Q+'&query='+encodeURIComponent(q));P('search',q,d.s,d.raw||JSON.stringify((d.j.competitors||[]).slice(0,6).map(c=>[c.id,c.name,c.sportId,c.countryId,c.type]))+' comps:'+JSON.stringify((d.j.competitions||[]).slice(0,4).map(c=>[c.id,c.name,c.sportId])));}catch(e){P('search ERR',q,e)}}
-try{const d=await J(B+'games/results/?'+Q+'&competitors=631');P('results 631',d.s,d.raw||Object.keys(d.j).join(','));const g=(d.j.games||[])[0];P('game sample',JSON.stringify(g).slice(0,900));}catch(e){P('res ERR',e)}
-try{const d=await J(B+'games/fixtures/?'+Q+'&competitors=631');P('fixtures 631',d.s,(d.j&&d.j.games||[]).length);}catch(e){P('fix ERR',e)}
+const names=['בית"ר ירושלים','הפועל תל אביב','ריאל מדריד','אורוגוואי','מנצ\'סטר סיטי','ליברפול','ארסנל','מנצ\'סטר יונייטד','באיירן מינכן','פריז סן ז\'רמן','יובנטוס','אינטר','פורטלנד','אולימפיאקוס','פנאתינייקוס','פנרבחצ\'ה','אנאדולו אפס','הכוכב האדום','פרטיזן'];
+for(const q of names){try{const d=await J(B+'search/?'+Q+'&query='+encodeURIComponent(q));P(q,'=>',JSON.stringify((d.competitors||[]).filter(c=>c.sportId<=2).slice(0,4).map(c=>[c.id,c.name,c.sportId,c.type,c.mainCompetitionId])));}catch(e){P('ERR',q,e)}}
+try{const s=await J(B+'standings/?'+Q+'&competitions=42');const st=s.standings||[];P('stand42 groups',st.length,'keys',Object.keys(st[0]||{}).join(','));P('row0',JSON.stringify((st[0].rows||[])[0]).slice(0,700));}catch(e){P('st ERR',e)}
+try{const r=await J(B+'games/results/?'+Q+'&competitors=566');P('res566',(r.games||[]).length,'paging',JSON.stringify(r.paging));P('comps',[...new Set((r.games||[]).map(g=>g.competitionId+':'+g.competitionDisplayName))].join('|'));P('dates',(r.games||[]).map(g=>g.startTime.slice(0,10)).join(','));
+if(r.paging&&r.paging.previousPage){const r2=await J('https://webws.365scores.com'+r.paging.previousPage);P('prev page',(r2.games||[]).length,(r2.games||[]).map(g=>g.startTime.slice(0,10)).slice(0,5).join(','));}}catch(e){P('res ERR',e)}
+try{const s=await J(B+'standings/?'+Q+'&competitions=572');const st=s.standings||[];P('UCL? groups',st.length,(st[0]||{}).competitionId,((st[0]||{}).rows||[]).length);}catch(e){P('st2 ERR',e)}
 P('DONE');})();
 </script></body></html>
