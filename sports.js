@@ -26,9 +26,9 @@
   ];
   const BASK = [
     { k: 'bmta', n: 'מכבי תל אביב', id: 631, ibba: 'mta_bb' },
-    { k: 'elitzur', n: 'אליצור עירוני נתניה', ibba: 'elitzur_bb' },
+    { k: 'elitzur', n: 'אליצור עירוני נתניה', id: 655, ibba: 'elitzur_bb' },
     { k: 'bhta', n: 'הפועל תל אביב' + VOMIT, id: 654, ibba: 'hta_bb' },
-    { k: 'bisr', n: 'נבחרת ישראל', ibba: 'isr_bb' },
+    { k: 'bisr', n: 'נבחרת ישראל', id: 1728, ibba: 'isr_bb', nat: true },
     { k: 'por', n: 'פורטלנד טרייל בלייזרס', q: 'פורטלנד טרייל בלייזרס' },
     { k: 'brm', n: 'ריאל מדריד', id: 204 },
     { k: 'bbar', n: 'ברצלונה', id: 206 },
@@ -205,14 +205,21 @@
     el.innerHTML = ''; const holder = h('div'); el.append(holder.appendChild(h('p', 'empty', 'טוען…')) && holder);
     let list = [];
     try {
-      if (t.ibba) list = list.concat(await localTabs({ id: t.ibba }).catch(() => []));
-      if (t.id || t.q) list = list.concat(await tabs365(t, !!t.ibba));
+      let ibbaOk = false;
+      if (t.ibba) {
+        const d = await getLocal().catch(() => ({}));
+        const tm = ((d.teams || {})[t.ibba]) || { comps: [] };
+        ibbaOk = tm.comps.some(c => (c.games || []).length || (((d.tables || {})[c.table] || {}).rows || []).length);
+        if (ibbaOk) list = list.concat(await localTabs({ id: t.ibba }).catch(() => []));
+      }
+      t.ibbaOk = ibbaOk;
+      if (t.id || t.q) list = list.concat(await tabs365(t, ibbaOk));
     } catch (e) {}
     holder.innerHTML = '';
     if (!list.length) holder.append(h('p', 'empty', t.ibba && !t.id ? 'הנתונים מאתר איגוד הכדורסל יתעדכנו בעדכון הבוקר.' : 'לא הצלחנו לטעון את הנתונים כרגע. נסו לרענן בעוד רגע.'));
     else tabs(holder, list);
     const legend = h('p', 'legend'); legend.append(h('span', 'lw', 'ניצחון'), h('span', 'll', 'הפסד'), h('span', 'ld', 'תיקו'));
-    el.append(legend, h('p', 'tnote', t.ibba ? 'ליגות ישראליות: איגוד הכדורסל בישראל, מתעדכן כל בוקר. שאר המסגרות: 365Scores.' : 'נתונים: 365Scores.'));
+    el.append(legend, h('p', 'tnote', t.ibba && t.ibbaOk ? 'ליגות ישראליות: איגוד הכדורסל בישראל, מתעדכן כל בוקר. שאר המסגרות: 365Scores.' : 'נתונים: 365Scores.'));
   }
 
   window.sportRoute = function (hash) {
