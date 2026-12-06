@@ -93,7 +93,7 @@
     rows.forEach(r => {
       const x = h('tr', r.mine ? 'mine' : null);
       const cells = kind === 'bb'
-        ? [r.pos, r.team, r.p, r.w, r.l, (r.diff > 0 ? '+' : '') + (r.diff ?? '')]
+        ? [r.pos, r.team, r.p, r.w, r.l, r.diff == null ? '' : '\u200E' + (r.diff > 0 ? '+' : '') + r.diff]
         : [r.pos, r.team, r.p, r.w, r.d, r.l, (r.gf ?? '') + ':' + (r.ga ?? ''), r.pts];
       cells.forEach((c, i) => x.append(h('td', i === 1 ? 'tm' : null, c == null ? '' : String(c))));
       tb.append(x);
