@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ממלכת השירותים – המידעון היומי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cheeky daily tabloid you read in two minutes
+   IDEA: a pocket newspaper front page, printed fresh each morning
+   PICTURE: big flame-red masthead with the date stamp and the logo plate
+   COLOUR and TYPE: fire red ground, black ink, flame orange accent; Secular One + Rubik
+   LAYOUT: one column on phones, cards in a two-column grid from 760px */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#151211);--ink:light-dark(#171413,#F4EFEA);--soft:light-dark(#5E5752,#B8AFA8);--card:light-dark(#FFF6EF,#221C1A);--line:light-dark(#EAD9CC,#3A302C);--red:#D7191F;--fire:#F28A22;--fire-ink:light-dark(#A84F00,#FFB061)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-family:'Secular One',Rubik,sans-serif;font-weight:400;text-wrap:balance}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{background:var(--red);color:#fff;padding-block:22px 26px}
+.mast .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.mast h1{font-size:clamp(38px,8vw,64px);line-height:1.02}
+.mast .sub{font-size:16px;opacity:.92;margin-top:6px}
+.plate{background:#fff;border-radius:14px;padding:6px;width:clamp(104px,22vw,170px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.plate img{display:block;width:100%;height:auto}
+.stamp{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:15px}
+.stamp span{background:rgba(0,0,0,.22);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.stamp b{color:#FFD9A8;font-weight:500}
+</style>
+<header class="mast">
+<div class="wrap">
+<div>
+<h1>ממלכת השירותים</h1>
+<p class="sub">המידעון היומי. שתי דקות של קריאה, ואתם מעודכנים.</p>
+<div class="stamp"><span id="d-greg">יום ראשון, 6.12.2026</span><span id="d-heb">כ"ו בכסלו תשפ"ז</span><span id="d-tag"><b>נר שלישי של חנוכה</b></span></div>
+</div>
+<div class="plate"><img src="logo.png" alt="לוגו Firetech Systems – מקבוצת להבות ייצור ומיגון" width="640" height="420"></div>
+</div>
+</header>
+
+<style>
+main{padding-block:22px 40px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card.wide{grid-column:1/-1}
+.card h2{font-size:28px;line-height:1.1;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.card h2 svg{flex:none}
+.today{background:var(--ink);color:var(--bg);border:0}
+.today ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 22px}
+.today li{display:flex;gap:12px;align-items:baseline}
+.today .t{color:var(--fire);font-weight:700;white-space:nowrap;min-width:64px}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.facts li{display:flex;gap:12px}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--fire);color:#1a1210;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+</style>
+<main class="wrap">
+<div class="grid">
+
+<section class="card wide today" aria-labelledby="h-today">
+<h2 id="h-today"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F28A22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>מה קורה היום</h2>
+<ul id="today-list"></ul>
+</section>
+
+<section class="card" aria-labelledby="h-facts">
+<h2 id="h-facts"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D7191F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>הידעת?</h2>
+<ol class="facts" id="facts"></ol>
+</section>
+
+<style>
+.quiz{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.quiz button{width:100%;min-height:48px;text-align:start;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;display:grid;gap:4px}
+.quiz button:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+.quiz .a{color:var(--fire-ink);font-weight:700}
+.quiz .hint{color:var(--soft);font-size:14px}
+.score{margin-top:12px;color:var(--soft);font-size:15px}
+</style>
+<section class="card" aria-labelledby="h-quiz">
+<h2 id="h-quiz"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D7191F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>טריוויה</h2>
+<ol class="quiz" id="quiz"></ol>
+<p class="score">חשבו על התשובה, ואז לחצו על השאלה כדי לגלות.</p>
+</section>
+
+<style>
+.jokes{display:grid;gap:14px}
+.jokes p{padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.jokes p:last-child{border:0;padding:0}
+.jokes b{color:var(--fire-ink)}
+.tip{background:var(--red);color:#fff;border:0}
+.tip p{font-size:18px}
+</style>
+<section class="card" aria-labelledby="h-jokes">
+<h2 id="h-jokes"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D7191F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>בדיחות היום</h2>
+<div class="jokes" id="jokes"></div>
+</section>
+
+<section class="card tip" aria-labelledby="h-tip">
+<h2 id="h-tip"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2.5 2 3 0-3 0-6 1-8.5z"/></svg>טיפ הבטיחות היומי</h2>
+<p id="tip"></p>
+</section>
+
+</div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding-block:18px 28px;text-align:center}
+</style>
+<footer><div class="wrap">מתעדכן כל בוקר מחדש · <span id="updated"></span></div></footer>
+
+<!-- DAILY-DATA:START -->
+<script type="application/json" id="daily">
+{
+  "date": "2026-12-06",
+  "greg": "יום ראשון, 6.12.2026",
+  "heb": "כ\"ו בכסלו תשפ\"ז",
+  "tag": "נר שלישי של חנוכה",
+  "today": [
+    {"t": "בשקיעה", "x": "מדליקים נר שלישי של חנוכה (בסביבות 16:40)"},
+    {"t": "20:30", "x": "כדורגל: בית\"ר ירושלים – הפועל באר שבע, באצטדיון טדי"},
+    {"t": "כל השבוע", "x": "חופשת חנוכה בבתי הספר, עד 12.12"}
+  ],
+  "facts": [
+    "על הסביבון בישראל כתוב נ-ג-ה-פ: \"נס גדול היה פה\". בחו\"ל כתוב ש במקום פ: \"היה שם\".",
+    "לחלזונות יש אלפי שיניים זעירות, שמסודרות בשורות על הלשון שלהם.",
+    "הלב של לווייתן כחול שוקל בערך 180 ק\"ג – כמו מקרר גדול."
+  ],
+  "quiz": [
+    {"q": "כמה ימים נמשך חג החנוכה?", "a": "8 ימים"},
+    {"q": "מהי המדינה הגדולה בעולם בשטחה?", "a": "רוסיה"},
+    {"q": "כמה רגליים יש לעכביש?", "a": "8"},
+    {"q": "באיזו שנה הוכרזה מדינת ישראל?", "a": "1948"},
+    {"q": "איזה כוכב לכת מכונה \"הכוכב האדום\"?", "a": "מאדים"}
+  ],
+  "jokes": [
+    {"s": "בחנוכה אני שומר על דיאטה קפדנית:", "p": "רק סופגנייה אחת. כל פעם."},
+    {"s": "ביקשתי מהבוס העלאה. הוא אמר:", "p": "\"בטח, תעלה אליי לקומה השלישית.\""},
+    {"s": "אשתי ביקשה שאפסיק להתנהג כמו פלמינגו.", "p": "נאלצתי לעמוד על שלי."}
+  ],
+  "tip": "שמן שעולה באש בזמן טיגון סופגניות? לעולם לא שופכים מים! סוגרים את הגז, מכסים את הסיר במכסה או בשמיכת כיבוי, ומתרחקים.",
+  "recent": ["2026-12-06 joke: diet one sufganiya each time", "2026-12-06 joke: raise / come up to 3rd floor", "2026-12-06 joke: flamingo stand my ground", "2026-12-06 fact: sevivon nun-gimel-he-pe", "2026-12-06 fact: snail teeth", "2026-12-06 fact: blue whale heart", "2026-12-06 quiz: hanukkah days", "2026-12-06 quiz: largest country", "2026-12-06 quiz: spider legs", "2026-12-06 quiz: israel founded 1948", "2026-12-06 quiz: red planet", "printed sheet: honey never spoils", "printed sheet: octopus three hearts", "printed sheet: banana is a berry", "printed sheet: eiffel tower grows in summer", "printed sheet: canberra, 206 bones, mercury, mona lisa, Au gold, 11 players, dead sea", "printed sheet jokes: coffee spoon eye, flight one moment, boss grandma funeral, switzerland doctor, cigarettes in toilet sign"]
+}
+</script>
+<!-- DAILY-DATA:END -->
+
+<script>
+{
+  const el = id => document.getElementById(id);
+  let d = null;
+  try { d = JSON.parse(el('daily').textContent); } catch (e) { d = null; }
+  const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  if (d) {
+    el('d-greg').textContent = d.greg || '';
+    el('d-heb').textContent = d.heb || '';
+    const tag = el('d-tag');
+    if (d.tag) { tag.firstChild.textContent = d.tag; } else { tag.remove(); }
+    const tl = el('today-list');
+    (d.today || []).forEach(i => { const li = make('li'); li.append(make('span', 't', i.t), make('span', null, i.x)); tl.append(li); });
+    const fl = el('facts');
+    (d.facts || []).forEach((f, k) => { const li = make('li'); li.append(make('span', 'num', String(k + 1)), make('span', null, f)); fl.append(li); });
+    const ql = el('quiz');
+    (d.quiz || []).forEach((q, k) => {
+      const li = make('li'); const b = make('button'); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+      const qs = make('span', null, (k + 1) + '. ' + q.q); const hint = make('span', 'hint', 'לחצו לתשובה');
+      b.append(qs, hint);
+      b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!open)); hint.className = open ? 'hint' : 'a'; hint.textContent = open ? 'לחצו לתשובה' : q.a; });
+      li.append(b); ql.append(li);
+    });
+    const jl = el('jokes');
+    (d.jokes || []).forEach(j => { const p = make('p'); p.append(document.createTextNode(j.s + ' ')); p.append(make('b', null, j.p)); jl.append(p); });
+    el('tip').textContent = d.tip || '';
+    el('updated').textContent = 'מהדורת ' + (d.greg || '');
+  }
+}
+</script>
+</body>
+</html>
