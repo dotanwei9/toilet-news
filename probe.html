@@ -1,16 +1,2 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe</title></head><body><pre id="o">running…</pre>
-<script>
-const urls={
- espn_isr_stand:'https://site.api.espn.com/apis/v2/sports/soccer/isr.1/standings',
- espn_isr_sched:'https://site.api.espn.com/apis/site/v2/sports/soccer/isr.1/teams/524/schedule',
- espn_ucl_stand:'https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings',
- espn_nba_sched:'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/22/schedule',
- el_live_v2_games:'https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games?teamCode=TEL',
- el_live_v3_stand:'https://api-live.euroleague.net/v3/competitions/E/seasons/E2026/rounds/10/standings',
- el_incrowd_stand:'https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/rounds/10/basicstandings',
- tsdb_past:'https://www.thesportsdb.com/api/v1/json/123/eventspastleague.php?id=4474',
- tsdb_table:'https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=4474&s=2026-2027',
- tsdb_team:'https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Elitzur',
-};
-(async()=>{const out=[];for(const[k,u]of Object.entries(urls)){try{const r=await fetch(u);const t=await r.text();out.push(k+' OK '+r.status+' len='+t.length+' :: '+t.slice(0,160).replace(/\s+/g,' '));}catch(e){out.push(k+' FAIL '+e);}document.getElementById('o').textContent=out.join('\n');}})();
-</script></body></html>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe2</title></head><body><pre id="o">running…</pre><script>const urls={"espn_isr_2026": "https://site.api.espn.com/apis/v2/sports/soccer/isr.1/standings?season=2026", "espn_isr_sched_2026": "https://site.api.espn.com/apis/site/v2/sports/soccer/isr.1/teams/524/schedule?season=2026", "espn_isr_scoreboard": "https://site.api.espn.com/apis/site/v2/sports/soccer/isr.1/scoreboard?dates=20261205", "espn_esp_stand": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings", "espn_isr_national": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/461/schedule", "el_v2_stand": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/standings", "el_v1_stand": "https://api-live.euroleague.net/v1/standings?seasonCode=E2026", "el_v3_stand2": "https://api-live.euroleague.net/v3/competitions/E/seasons/E2026/standings", "el_v2_clubs": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/clubs", "tsdb_isr_soccer_leagues": "https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?c=Israel&s=Soccer", "tsdb_bb_next": "https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4474", "tsdb_bb_round": "https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=4474&s=2026-2027"};
+(async()=>{const out=[];for(const[k,u]of Object.entries(urls)){try{const r=await fetch(u);const t=await r.text();out.push(k+' '+r.status+' len='+t.length+' :: '+t.slice(0,300).replace(/\s+/g,' '));}catch(e){out.push(k+' FAIL '+e);}document.getElementById('o').textContent=out.join('\n\n');}})();</script></body></html>
