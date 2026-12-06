@@ -162,7 +162,13 @@
   },
   "isr_bb": {
    "kind": "bb",
-   "rows": []
+   "rows": [],
+   "note": "ליגת ווינר סל"
+  },
+  "isr_bb2": {
+   "kind": "bb",
+   "rows": [],
+   "note": "הליגה הלאומית"
   }
  },
  "teams": {
@@ -512,8 +518,8 @@
    "match": "אליצור נתניה",
    "comps": [
     {
-     "label": "ליגת העל בכדורסל",
-     "table": "isr_bb",
+     "label": "הליגה הלאומית",
+     "table": "isr_bb2",
      "games": []
     }
    ]
