@@ -71,6 +71,7 @@ h1,h2,h3,p{margin:0}h1,h2{font-family:'Secular One',Rubik,sans-serif;font-weight
 <a class="tile" href="#quiz"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><b>טריוויה</b><small id="p-quiz">בדקו את עצמכם</small></a>
 <a class="tile" href="#jokes"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></span><b>בדיחות</b><small id="p-jokes">משהו לחייך ממנו</small></a>
 <a class="tile" href="#games-today"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>משחקי היום</b><small id="p-gtoday">מכבי ת"א ובית"ר</small></a>
+<a class="tile" href="#sport"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><b>ספורט</b><small>טבלאות, תוצאות ולוח משחקים</small></a>
 <a class="tile" href="#tip"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2.5 2 3 0-3 0-6 1-8.5z"/></svg></span><b>טיפ בטיחות</b><small>טיפ אחד שיכול להציל</small></a>
 </nav>
 </main>
@@ -93,6 +94,29 @@ h1,h2,h3,p{margin:0}h1,h2{font-family:'Secular One',Rubik,sans-serif;font-weight
 .jokes{display:grid;gap:14px}.jokes p{padding-bottom:14px;border-bottom:1px dashed var(--line)}.jokes p:last-child{border:0;padding:0}.jokes b{color:var(--fire-ink)}
 .tipbox{background:var(--red)!important;color:#fff;border:0!important;font-size:19px}
 .empty{color:var(--soft)}
+.teams .tile{min-height:72px;justify-content:center}.tteam b{font-size:19px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:500;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tab:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+h3.sub{font-family:'Secular One',Rubik,sans-serif;font-weight:400;font-size:21px;margin:18px 0 10px}
+.tbx .scroll{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:14px}
+table.st{width:100%;border-collapse:collapse;font-size:15px}
+.st th{position:sticky;top:0;background:var(--ink);color:var(--bg);font-weight:500;padding:8px 6px;text-align:center;white-space:nowrap}
+.st td{padding:8px 6px;border-top:1px solid var(--line);text-align:center;white-space:nowrap}
+.st td.tm{text-align:start;white-space:normal;min-width:120px}
+.st tr.mine td{background:#FFE08A;color:#171413;font-weight:700}
+.st tr.mine td.tm::after{content:" \25C0";color:#D7191F}
+.tnote{color:var(--soft);font-size:13px;margin-top:8px}
+.gl{display:grid;gap:8px}
+.gm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--line)}
+.gm.w{background:light-dark(#E3F6E8,#12301B);border-color:#2E9E5B}.gm.l{background:light-dark(#FDE4E4,#3A1414);border-color:#D7191F}.gm.d{border-inline-start-color:#9A9089}
+.gd{color:var(--soft);font-size:14px;white-space:nowrap}.gt{font-size:15px}.gt b{font-weight:400}.gt b.me{font-weight:700}
+.gs{font-weight:700;font-size:17px;white-space:nowrap;direction:ltr}.gm:not(.w):not(.l):not(.d) .gs{font-size:14px;font-weight:500;color:var(--soft);direction:rtl}
+.gn{grid-column:1/-1;font-size:13px;color:var(--soft)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.lw::before{background:#2E9E5B}.ll::before{background:#D7191F}.ld::before{background:#9A9089}
 .next{display:flex;justify-content:center;margin-top:18px}
 .next a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
 </style>
@@ -105,6 +129,7 @@ h1,h2,h3,p{margin:0}h1,h2{font-family:'Secular One',Rubik,sans-serif;font-weight
 <section data-s="quiz" hidden><div class="card"><ol class="list quiz" id="quiz"></ol><p class="empty" style="margin-top:12px;font-size:15px">חשבו על התשובה, ואז לחצו על השאלה כדי לגלות.</p></div></section>
 <section data-s="jokes" hidden><div class="card jokes" id="jokes"></div></section>
 <section data-s="games-today" hidden><div class="card"><ul class="list" id="games"></ul></div></section>
+<section data-s="sport" hidden><div id="sport-root"></div></section>
 <section data-s="tip" hidden><div class="card tipbox"><p id="tip"></p><p style="margin-top:12px;font-size:16px;opacity:.9">במקרה חירום: כבאות והצלה <b>102</b></p></div></section>
 
 <div class="next"><a href="#" id="next-link">חזרה לכל הקטגוריות</a></div>
@@ -154,6 +179,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 </script>
 <!-- DAILY-DATA:END -->
 
+<script src="sports.js"></script>
 <script>
 {
   const el = id => document.getElementById(id);
@@ -190,19 +216,21 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   if (d.today && d.today[0]) el('p-today').textContent = d.today[0].x;
 
   const titles = { today: 'מה קורה היום', facts: 'הידעת?', quiz: 'טריוויה', jokes: 'בדיחות', 'games-today': 'משחקי היום', tip: 'טיפ בטיחות' };
-  const parent = {};
   const show = () => {
     const h = location.hash.slice(1);
-    const on = Object.prototype.hasOwnProperty.call(titles, h);
+    const sp = window.sportRoute ? window.sportRoute(h) : null;
+    const on = !!sp || Object.prototype.hasOwnProperty.call(titles, h);
     el('home').hidden = on; el('mast').hidden = on; el('sec').hidden = !on;
-    document.querySelectorAll('[data-s]').forEach(s => { s.hidden = s.dataset.s !== h; });
-    if (on) el('sec-title').textContent = titles[h];
-    const up = parent[h];
+    document.querySelectorAll('[data-s]').forEach(s => { s.hidden = sp ? s.dataset.s !== 'sport' : s.dataset.s !== h; });
+    const title = sp ? sp.title : titles[h];
+    if (on) el('sec-title').textContent = title;
+    const up = sp && sp.parent ? sp.parent : '';
     el('back-link').href = up ? '#' + up : '#';
-    el('back-link').lastChild.textContent = up ? titles[up] : 'דף הבית';
+    el('back-link').lastChild.textContent = up ? sp.parentTitle : 'דף הבית';
     el('next-link').href = up ? '#' + up : '#';
-    el('next-link').textContent = up ? 'חזרה ל' + titles[up] : 'חזרה לכל הקטגוריות';
-    document.title = on ? titles[h] + ' – ממלכת השירותים' : 'ממלכת השירותים – המידעון היומי';
+    el('next-link').textContent = up ? 'חזרה ל' + sp.parentTitle : 'חזרה לכל הקטגוריות';
+    document.title = on ? title + ' – ממלכת השירותים' : 'ממלכת השירותים – המידעון היומי';
+    if (sp) sp.render(el('sport-root'));
     window.scrollTo(0, 0);
   };
   window.addEventListener('hashchange', show);
