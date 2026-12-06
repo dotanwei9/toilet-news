@@ -1,53 +1,45 @@
 /* ממלכת השירותים – מדור ספורט
-   נתונים חיים: ESPN (כדורגל אירופי, NBA), EuroLeague (יורוליג).
-   נתונים ישראליים (ליגת העל, ליגת העל בכדורסל, נבחרות): sports.json, מתעדכן כל בוקר. */
+   נתונים: 365Scores בעברית. כדורסל ישראלי: sports.json מאתר איגוד הכדורסל, מתעדכן כל בוקר. */
 (function () {
-  const ESPN = 'https://site.api.espn.com/apis/';
-  const EL = 'https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/';
+  const API = 'https://webws.365scores.com/web/';
+  const Q = 'appTypeId=5&langId=2&timezoneName=Asia/Jerusalem&userCountryId=6';
   const VOMIT = ' \u{1F92E}';
+  const SEASON_START = '2026-07-01';
 
+  /* id = 365scores competitor id; ibba = key in sports.json (Israeli basketball, from the IBBA site); nat = national team */
   const FOOT = [
-    { k: 'mta', n: 'מכבי תל אביב', src: 'local', id: 'mta_fb' },
-    { k: 'beitar', n: 'בית"ר ירושלים', src: 'local', id: 'beitar_fb' },
-    { k: 'hta', n: 'הפועל תל אביב' + VOMIT, src: 'local', id: 'hta_fb' },
-    { k: 'isr', n: 'נבחרת ישראל', src: 'local', id: 'isr_fb' },
-    { k: 'uru', n: 'נבחרת אורוגוואי', src: 'local', id: 'uru_fb' },
-    { k: 'barca', n: 'ברצלונה', src: 'espn', id: 83 },
-    { k: 'real', n: 'ריאל מדריד', src: 'espn', id: 86 },
-    { k: 'mancity', n: 'מנצ׳סטר סיטי', src: 'espn', id: 382 },
-    { k: 'liverpool', n: 'ליברפול', src: 'espn', id: 364 },
-    { k: 'arsenal', n: 'ארסנל', src: 'espn', id: 359 },
-    { k: 'manutd', n: 'מנצ׳סטר יונייטד', src: 'espn', id: 360 },
-    { k: 'bayern', n: 'באיירן מינכן', src: 'espn', id: 132 },
-    { k: 'psg', n: 'פריז סן ז׳רמן', src: 'espn', id: 160 },
-    { k: 'juve', n: 'יובנטוס', src: 'espn', id: 111 },
-    { k: 'inter', n: 'אינטר', src: 'espn', id: 110 }
+    { k: 'mta', n: 'מכבי תל אביב', id: 566 },
+    { k: 'beitar', n: 'בית"ר ירושלים', id: 559 },
+    { k: 'hta', n: 'הפועל תל אביב' + VOMIT, id: 567 },
+    { k: 'isr', n: 'נבחרת ישראל', id: 5034, nat: true },
+    { k: 'uru', n: 'נבחרת אורוגוואי', id: 5073, nat: true },
+    { k: 'barca', n: 'ברצלונה', id: 132 },
+    { k: 'real', n: 'ריאל מדריד', id: 131 },
+    { k: 'mancity', n: 'מנצ׳סטר סיטי', id: 110 },
+    { k: 'liverpool', n: 'ליברפול', id: 108 },
+    { k: 'arsenal', n: 'ארסנל', id: 104 },
+    { k: 'manutd', n: 'מנצ׳סטר יונייטד', id: 105 },
+    { k: 'bayern', n: 'באיירן מינכן', id: 331 },
+    { k: 'psg', n: 'פריז סן ז׳רמן', id: 480 },
+    { k: 'juve', n: 'יובנטוס', id: 226 },
+    { k: 'inter', n: 'אינטר', id: 224 }
   ];
   const BASK = [
-    { k: 'bmta', n: 'מכבי תל אביב', src: 'mix', id: 'mta_bb', el: 'TEL' },
-    { k: 'elitzur', n: 'אליצור עירוני נתניה', src: 'local', id: 'elitzur_bb' },
-    { k: 'bhta', n: 'הפועל תל אביב' + VOMIT, src: 'mix', id: 'hta_bb', el: 'HTA' },
-    { k: 'bisr', n: 'נבחרת ישראל', src: 'local', id: 'isr_bb' },
-    { k: 'por', n: 'פורטלנד טרייל בלייזרס', src: 'nba', id: 22 },
-    { k: 'brm', n: 'ריאל מדריד', src: 'el', el: 'MAD' },
-    { k: 'bbar', n: 'ברצלונה', src: 'el', el: 'BAR' },
-    { k: 'oly', n: 'אולימפיאקוס', src: 'el', el: 'OLY' },
-    { k: 'pao', n: 'פנאתינייקוס', src: 'el', el: 'PAN' },
-    { k: 'fener', n: 'פנרבחצ׳ה', src: 'el', el: 'ULK' },
-    { k: 'efes', n: 'אנאדולו אפס', src: 'el', el: 'IST' },
-    { k: 'zvezda', n: 'הכוכב האדום', src: 'el', el: 'RED' },
-    { k: 'partizan', n: 'פרטיזן', src: 'el', el: 'PAR' }
+    { k: 'bmta', n: 'מכבי תל אביב', id: 631, ibba: 'mta_bb' },
+    { k: 'elitzur', n: 'אליצור עירוני נתניה', ibba: 'elitzur_bb' },
+    { k: 'bhta', n: 'הפועל תל אביב' + VOMIT, id: 654, ibba: 'hta_bb' },
+    { k: 'bisr', n: 'נבחרת ישראל', ibba: 'isr_bb' },
+    { k: 'por', n: 'פורטלנד טרייל בלייזרס', q: 'פורטלנד טרייל בלייזרס' },
+    { k: 'brm', n: 'ריאל מדריד', id: 204 },
+    { k: 'bbar', n: 'ברצלונה', id: 206 },
+    { k: 'oly', n: 'אולימפיאקוס', id: 1042 },
+    { k: 'pao', n: 'פנאתינייקוס', id: 1041 },
+    { k: 'fener', n: 'פנרבחצ׳ה', q: 'פנרבחצה' },
+    { k: 'efes', n: 'אנאדולו אפס', q: 'אנדולו אפס' },
+    { k: 'zvezda', n: 'הכוכב האדום', id: 5528 },
+    { k: 'partizan', n: 'פרטיזן', id: 5509 }
   ];
-  const ALL = {}; FOOT.forEach(t => ALL[t.k] = Object.assign({ sport: 'football' }, t)); BASK.forEach(t => ALL[t.k] = Object.assign({ sport: 'basketball' }, t));
-
-  const COMP_HE = {
-    'esp.1': 'לה ליגה', 'eng.1': 'פרמייר ליג', 'ger.1': 'בונדסליגה', 'ita.1': 'סרייה A', 'fra.1': 'ליג 1',
-    'uefa.champions': 'ליגת האלופות', 'uefa.europa': 'הליגה האירופית', 'uefa.europa.conf': 'הקונפרנס ליג',
-    'esp.copa_del_rey': 'גביע המלך', 'esp.super_cup': 'סופר קאפ ספרדי', 'eng.fa': 'הגביע האנגלי', 'eng.league_cup': 'גביע הליגה האנגלי',
-    'ger.dfb_pokal': 'גביע גרמניה', 'ita.coppa_italia': 'גביע איטליה', 'fra.coupe_de_france': 'גביע צרפת',
-    'uefa.super_cup': 'סופר קאפ אירופי', 'fifa.cwc': 'מונדיאל הקבוצות', 'ita.super_cup': 'סופר קאפ איטלקי', 'eng.charity': 'מגן הקהילה', 'ger.super_cup': 'סופר קאפ גרמני', 'fra.super_cup': 'אלופת האלופות הצרפתית'
-  };
-  const TABLE_SLUGS = ['esp.1', 'eng.1', 'ger.1', 'ita.1', 'fra.1', 'uefa.champions', 'uefa.europa', 'uefa.europa.conf'];
+  const ALL = {}; FOOT.forEach(t => ALL[t.k] = Object.assign({ sport: 'football', sid: 1 }, t)); BASK.forEach(t => ALL[t.k] = Object.assign({ sport: 'basketball', sid: 2 }, t));
 
   /* ---------- helpers ---------- */
   const cache = {};
@@ -120,91 +112,66 @@
     container.append(bar, pane); pick(0);
   }
 
-  /* ---------- ESPN football ---------- */
-  function espnGame(ev, teamId) {
-    const c = (ev.competitions || [])[0] || {}; const cs = c.competitors || [];
-    const H = cs.find(x => x.homeAway === 'home') || cs[0] || {}, A = cs.find(x => x.homeAway === 'away') || cs[1] || {};
-    const st = (c.status || ev.status || {}).type || {};
-    const mine = String(H.id || (H.team || {}).id) === String(teamId) ? 'home' : 'away';
-    const me = mine === 'home' ? H : A;
-    return { date: ev.date, home: (H.team || {}).displayName || '', away: (A.team || {}).displayName || '', hs: num(H.score), as: num(A.score),
-      done: !!st.completed, mine, time: st.completed ? '' : fmtTime(ev.date), winner: st.completed ? (me.winner === true ? true : (me.winner === false && (H.winner || A.winner) ? false : undefined)) : undefined,
-      note: st.completed && /PEN/.test(st.name || '') ? 'הוכרע בפנדלים' : '' };
+  /* ---------- 365scores ---------- */
+  const api = (path) => getJSON(API + path + (path.includes('?') ? '&' : '?') + Q);
+  async function resolveId(t) {
+    if (t.id) return t.id;
+    const d = await api('search/?query=' + encodeURIComponent(t.q));
+    const c = (d.competitors || []).find(x => x.sportId === t.sid && x.type === 1 && !/נשים|נוער|עד \d/.test(x.name));
+    if (!c) throw new Error('not found'); t.id = c.id; return t.id;
   }
-  async function espnTeam(t, el) {
-    const base = ESPN + 'site/v2/sports/soccer/all/teams/' + t.id + '/schedule';
-    const [past, fut] = await Promise.all([getJSON(base).catch(() => ({ events: [] })), getJSON(base + '?fixture=true').catch(() => ({ events: [] }))]);
-    const since = Date.now() - 1000 * 60 * 60 * 24 * 200;
-    const evs = [...(past.events || []), ...(fut.events || [])].filter(e => new Date(e.date) > since);
-    const by = {}; const seen = new Set();
-    evs.forEach(e => { const s = (e.league || {}).slug || ''; if (!COMP_HE[s] || seen.has(e.id)) return; seen.add(e.id); (by[s] = by[s] || []).push(e); });
-    const order = Object.keys(by).sort((a, b) => (TABLE_SLUGS.indexOf(a) < 0 ? 99 : TABLE_SLUGS.indexOf(a)) - (TABLE_SLUGS.indexOf(b) < 0 ? 99 : TABLE_SLUGS.indexOf(b)));
-    tabs(el, order.map(slug => ({ label: COMP_HE[slug], build: async () => {
-      const box = h('div');
-      if (TABLE_SLUGS.includes(slug)) {
-        try {
-          const s = await getJSON(ESPN + 'v2/sports/soccer/' + slug + '/standings');
-          const groups = (s.children || []).filter(g => g.standings);
-          const g = groups.find(x => (x.standings.entries || []).some(e => String(e.team.id) === String(t.id))) || groups[0];
-          if (g) {
-            const stat = (e, n) => { const x = (e.stats || []).find(z => z.name === n || z.type === n.toLowerCase()); return x ? x.value : ''; };
-            const rows = (g.standings.entries || []).map(e => ({ team: e.team.displayName, mine: String(e.team.id) === String(t.id), p: stat(e, 'gamesPlayed'), w: stat(e, 'wins'), d: stat(e, 'ties'), l: stat(e, 'losses'), gf: stat(e, 'pointsFor'), ga: stat(e, 'pointsAgainst'), pts: stat(e, 'points'), rk: stat(e, 'rank') }))
-              .sort((a, b) => (a.rk || 99) - (b.rk || 99) || b.pts - a.pts);
-            rows.forEach((r, i) => r.pos = r.rk || i + 1);
-            box.append(h('h3', 'sub', 'טבלה' + (groups.length > 1 ? ' – ' + g.name : '')), standings(rows, 'fb'));
-          }
-        } catch (e) { box.append(h('p', 'empty', 'הטבלה לא זמינה כרגע.')); }
-      }
-      box.append(h('h3', 'sub', 'משחקים'), gamesList(by[slug].map(e => espnGame(e, t.id))));
-      return box;
-    } })));
+  async function teamGames(t) {
+    const id = await resolveId(t);
+    const [res, fix] = await Promise.all([api('games/results/?competitors=' + id), api('games/fixtures/?competitors=' + id).catch(() => ({ games: [] }))]);
+    let games = [...(res.games || [])];
+    const comps = {}; [res, fix].forEach(r => (r.competitions || []).forEach(c => comps[c.id] = c));
+    const since = t.nat ? new Date(Date.now() - 1000 * 60 * 60 * 24 * 365) : new Date(SEASON_START);
+    const oldest = games.reduce((m, g) => Math.min(m, new Date(g.startTime)), Infinity);
+    if (res.paging && res.paging.previousPage && oldest > since) {
+      try { const r2 = await getJSON('https://webws.365scores.com' + res.paging.previousPage); games = (r2.games || []).concat(games); (r2.competitions || []).forEach(c => comps[c.id] = c); } catch (e) {}
+    }
+    games = games.concat(fix.games || []);
+    const seen = new Set();
+    games = games.filter(g => !seen.has(g.id) && seen.add(g.id) && new Date(g.startTime) >= since);
+    return { id, games, comps };
   }
-
-  /* ---------- NBA ---------- */
-  async function nbaTeam(t, el) {
-    tabs(el, [{ label: 'NBA', build: async () => {
-      const box = h('div');
-      const s = await getJSON(ESPN + 'v2/sports/basketball/nba/standings');
-      const conf = (s.children || []).find(c => (c.standings.entries || []).some(e => String(e.team.id) === String(t.id))) || (s.children || [])[0];
-      const stat = (e, n) => { const x = (e.stats || []).find(z => z.name === n); return x ? x.value : ''; };
-      const rows = (conf.standings.entries || []).map(e => ({ team: e.team.displayName, mine: String(e.team.id) === String(t.id), w: stat(e, 'wins'), l: stat(e, 'losses'), diff: Math.round(stat(e, 'differential') * (stat(e, 'wins') + stat(e, 'losses')) || 0), pct: stat(e, 'winPercent'), seed: stat(e, 'playoffSeed') }))
-        .sort((a, b) => (a.seed || 99) - (b.seed || 99) || b.pct - a.pct);
-      rows.forEach((r, i) => { r.pos = i + 1; r.p = r.w + r.l; });
-      box.append(h('h3', 'sub', 'טבלה – ' + (conf.name === 'Western Conference' ? 'המערב' : conf.name === 'Eastern Conference' ? 'המזרח' : conf.name)), standings(rows, 'bb'));
-      const sc = await getJSON(ESPN + 'site/v2/sports/basketball/nba/teams/' + t.id + '/schedule');
-      const since = Date.now() - 1000 * 60 * 60 * 24 * 45, until = Date.now() + 1000 * 60 * 60 * 24 * 21;
-      const games = (sc.events || []).filter(e => { const d = new Date(e.date); return d > since && d < until; }).map(e => espnGame(e, t.id));
-      box.append(h('h3', 'sub', 'משחקים אחרונים וקרובים'), gamesList(games));
-      return box;
-    } }]);
+  function g365(g, id) {
+    const H = g.homeCompetitor || {}, A = g.awayCompetitor || {};
+    const done = g.statusGroup === 4;
+    const mine = H.id === id ? 'home' : 'away'; const me = mine === 'home' ? H : A, ot = mine === 'home' ? A : H;
+    const note = [g.competitionDisplayName && g.competitionDisplayName.includes(' - ') ? g.competitionDisplayName.split(' - ').slice(1).join(' - ') : '', g.roundNum && g.roundName ? g.roundName + ' ' + g.roundNum : ''].filter(Boolean).join(' · ');
+    return { date: g.startTime, home: H.name || '', away: A.name || '', hs: num(H.score), as: num(A.score), done, mine,
+      time: done ? '' : fmtTime(g.startTime), winner: done ? (me.isWinner ? true : (ot.isWinner ? false : undefined)) : undefined, note };
   }
-
-  /* ---------- EuroLeague ---------- */
-  const elAll = () => getJSON(EL + 'games');
-  async function elStandings(code) {
-    const d = await elAll(); const tab = {};
-    (d.data || []).filter(g => g.played && g.phaseType && g.phaseType.code === 'RS').forEach(g => {
-      [[g.local, g.road], [g.road, g.local]].forEach(([a, b]) => {
-        const k = a.club.code; const r = tab[k] = tab[k] || { team: a.club.name, code: k, w: 0, l: 0, diff: 0 };
-        const sa = num(a.score), sb = num(b.score); r.diff += sa - sb; if (sa > sb) r.w++; else r.l++;
-      });
+  async function table365(compId, id, kind) {
+    const d = await api('standings/?competitions=' + compId);
+    const st = (d.standings || []).filter(s => (s.rows || []).length);
+    if (!st.length) return null;
+    let rows = st[0].rows;
+    if (st.length > 1) { const g = st.find(s => s.rows.some(r => r.competitor.id === id)); if (g) rows = g.rows; }
+    const groups = {}; rows.forEach(r => { const k = r.groupNum || 0; (groups[k] = groups[k] || []).push(r); });
+    if (Object.keys(groups).length > 1) { const k = Object.keys(groups).find(k => groups[k].some(r => r.competitor.id === id)); if (k) rows = groups[k]; }
+    return rows.map(r => ({ pos: r.position, team: r.competitor.name, mine: r.competitor.id === id, p: r.gamePlayed, w: r.gamesWon, d: r.gamesEven, l: r.gamesLost,
+      gf: r.for, ga: r.against, pts: r.points, diff: (r.for != null && r.against != null) ? r.for - r.against : null })).sort((a, b) => a.pos - b.pos);
+  }
+  async function tabs365(t, skipIsraeli) {
+    const { id, games, comps } = await teamGames(t);
+    const by = {};
+    games.forEach(g => {
+      const c = comps[g.competitionId] || {};
+      if (skipIsraeli && c.countryId === 6) return;
+      if (!t.nat && /ידידות/.test(c.name || g.competitionDisplayName || '')) return;
+      (by[g.competitionId] = by[g.competitionId] || []).push(g);
     });
-    const rows = Object.values(tab).sort((a, b) => b.w - a.w || a.l - b.l || b.diff - a.diff);
-    rows.forEach((r, i) => { r.pos = i + 1; r.p = r.w + r.l; r.mine = r.code === code; });
-    return rows;
+    const kind = t.sid === 2 ? 'bb' : 'fb';
+    const order = Object.keys(by).sort((a, b) => by[b].length - by[a].length);
+    return order.map(cid => ({ label: (comps[cid] && comps[cid].name) || (by[cid][0].competitionDisplayName || '').split(' - ')[0], build: async () => {
+      const box = h('div');
+      try { const rows = await table365(cid, id, kind); if (rows && rows.length > 2) box.append(h('h3', 'sub', 'טבלה'), standings(rows, kind)); } catch (e) {}
+      box.append(h('h3', 'sub', 'משחקים'), gamesList(by[cid].map(g => g365(g, id))));
+      return box;
+    } }));
   }
-  async function elGames(code) {
-    const d = await getJSON(EL + 'games?teamCode=' + code);
-    return (d.data || []).map(g => ({ date: g.utcDate || g.date, home: g.local.club.name, away: g.road.club.name, hs: num(g.local.score), as: num(g.road.score), done: !!g.played,
-      mine: g.local.club.code === code ? 'home' : 'away', time: g.played ? '' : fmtTime(g.utcDate || g.date), note: g.phaseType && g.phaseType.code !== 'RS' ? g.phaseType.name : '' }))
-      .filter(g => g.done || new Date(g.date) < Date.now() + 1000 * 60 * 60 * 24 * 45);
-  }
-  const elTab = (code) => ({ label: 'יורוליג', build: async () => {
-    const box = h('div');
-    box.append(h('h3', 'sub', 'טבלה'), standings(await elStandings(code), 'bb', 'הדירוג מחושב לפי מאזן ניצחונות והפרש סלים.'));
-    box.append(h('h3', 'sub', 'משחקים'), gamesList(await elGames(code)));
-    return box;
-  } });
 
   /* ---------- local (sports.json) ---------- */
   function localGames(list, match) {
@@ -235,16 +202,17 @@
     el.append(nav);
   }
   async function teamScreen(t, el) {
-    el.innerHTML = ''; const holder = h('div'); el.append(holder);
+    el.innerHTML = ''; const holder = h('div'); el.append(holder.appendChild(h('p', 'empty', 'טוען…')) && holder);
+    let list = [];
+    try {
+      if (t.ibba) list = list.concat(await localTabs({ id: t.ibba }).catch(() => []));
+      if (t.id || t.q) list = list.concat(await tabs365(t, !!t.ibba));
+    } catch (e) {}
+    holder.innerHTML = '';
+    if (!list.length) holder.append(h('p', 'empty', t.ibba && !t.id ? 'הנתונים מאתר איגוד הכדורסל יתעדכנו בעדכון הבוקר.' : 'לא הצלחנו לטעון את הנתונים כרגע. נסו לרענן בעוד רגע.'));
+    else tabs(holder, list);
     const legend = h('p', 'legend'); legend.append(h('span', 'lw', 'ניצחון'), h('span', 'll', 'הפסד'), h('span', 'ld', 'תיקו'));
-    if (t.src === 'espn') await espnTeam(t, holder);
-    else if (t.src === 'nba') await nbaTeam(t, holder);
-    else if (t.src === 'el') tabs(holder, [elTab(t.el)]);
-    else if (t.src === 'local') tabs(holder, await localTabs(t).catch(() => []));
-    else if (t.src === 'mix') tabs(holder, [...(await localTabs(t).catch(() => [])), elTab(t.el)]);
-    el.append(legend);
-    const src = h('p', 'tnote', t.src === 'local' || t.src === 'mix' ? 'ליגות ישראליות ונבחרות מתעדכנות כל בוקר. נתוני ESPN ויורוליג מתעדכנים בזמן אמת.' : 'הנתונים מתעדכנים בזמן אמת.');
-    el.append(src);
+    el.append(legend, h('p', 'tnote', t.ibba ? 'ליגות ישראליות: איגוד הכדורסל בישראל, מתעדכן כל בוקר. שאר המסגרות: 365Scores.' : 'נתונים: 365Scores.'));
   }
 
   window.sportRoute = function (hash) {
