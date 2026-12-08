@@ -4,13 +4,14 @@
   const API = 'https://webws.365scores.com/web/';
   const Q = 'appTypeId=5&langId=2&timezoneName=Asia/Jerusalem&userCountryId=6';
   const VOMIT = ' \u{1F92E}';
+  const nick = s => { s = String(s ?? ''); return /הפועל\s*(תל[\s-]*אביב|ת["״']א)/.test(s) ? s.replace(/הפועל\s*(תל[\s-]*אביב|ת["״']א)/, 'הגועל תל אביב') + (s.includes('\u{1F92E}') ? '' : VOMIT) : s; };
   const SEASON_START = '2026-07-01';
 
   /* id = 365scores competitor id; ibba = key in sports.json (Israeli basketball, from the IBBA site); nat = national team */
   const FOOT = [
     { k: 'mta', n: 'מכבי תל אביב', id: 566 },
     { k: 'beitar', n: 'בית"ר ירושלים', id: 559 },
-    { k: 'hta', n: 'הפועל תל אביב' + VOMIT, id: 567 },
+    { k: 'hta', n: 'הגועל תל אביב' + VOMIT, id: 567 },
     { k: 'isr', n: 'נבחרת ישראל', id: 5034, nat: true },
     { k: 'uru', n: 'נבחרת אורוגוואי', id: 5073, nat: true },
     { k: 'barca', n: 'ברצלונה', id: 132 },
@@ -27,7 +28,7 @@
   const BASK = [
     { k: 'bmta', n: 'מכבי תל אביב', id: 631, ibba: 'mta_bb' },
     { k: 'elitzur', n: 'אליצור עירוני נתניה', id: 655, ibba: 'elitzur_bb' },
-    { k: 'bhta', n: 'הפועל תל אביב' + VOMIT, id: 654, ibba: 'hta_bb' },
+    { k: 'bhta', n: 'הגועל תל אביב' + VOMIT, id: 654, ibba: 'hta_bb' },
     { k: 'bisr', n: 'נבחרת ישראל', id: 1728, ibba: 'isr_bb', nat: true },
     { k: 'por', n: 'פורטלנד טרייל בלייזרס', q: 'פורטלנד טרייל בלייזרס' },
     { k: 'brm', n: 'ריאל מדריד', id: 204 },
@@ -66,7 +67,7 @@
       }
       if (res) row.classList.add(res);
       const d = h('span', 'gd', fmtDate(g.date) + (g.done ? '' : (g.time ? ' · ' + g.time : '')));
-      const t = h('span', 'gt'); t.append(h('b', g.mine === 'home' ? 'me' : null, g.home), document.createTextNode(' – '), h('b', g.mine === 'away' ? 'me' : null, g.away));
+      const t = h('span', 'gt'); t.append(h('b', g.mine === 'home' ? 'me' : null, nick(g.home)), document.createTextNode(' – '), h('b', g.mine === 'away' ? 'me' : null, nick(g.away)));
       const s = h('span', 'gs', g.done ? (g.hs + ' : ' + g.as) : 'טרם שוחק');
       row.append(d, t, s);
       if (g.note) row.append(h('span', 'gn', g.note));
@@ -85,8 +86,8 @@
     rows.forEach(r => {
       const x = h('tr', r.mine ? 'mine' : null);
       const cells = kind === 'bb'
-        ? [r.pos, r.team, r.p, r.w, r.l, r.diff == null ? '' : '\u200E' + (r.diff > 0 ? '+' : '') + r.diff]
-        : [r.pos, r.team, r.p, r.w, r.d, r.l, (r.gf ?? '') + ':' + (r.ga ?? ''), r.pts];
+        ? [r.pos, nick(r.team), r.p, r.w, r.l, r.diff == null ? '' : '\u200E' + (r.diff > 0 ? '+' : '') + r.diff]
+        : [r.pos, nick(r.team), r.p, r.w, r.d, r.l, (r.gf ?? '') + ':' + (r.ga ?? ''), r.pts];
       cells.forEach((c, i) => x.append(h('td', i === 1 ? 'tm' : null, c == null ? '' : String(c))));
       tb.append(x);
     });

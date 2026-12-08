@@ -193,7 +193,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   el('updated').textContent = d.greg ? 'מהדורת ' + d.greg : '';
 
   const n0 = a => (a || []).length;
-  const rows = (id, items, none) => { const ul = el(id); (items || []).forEach(i => { const li = make('li'); li.append(make('span', 't', i.t), make('span', null, i.x)); ul.append(li); }); if (!(items || []).length) ul.append(make('li', 'empty', none || 'אין משהו מיוחד היום.')); };
+  const rows = (id, items, none) => { const ul = el(id); (items || []).forEach(i => { const li = make('li'); li.append(make('span', 't', i.t), make('span', null, String(i.x || '').replace(/הפועל\s*(תל[\s-]*אביב|ת["״']א)/g, 'הגועל תל אביב \u{1F92E}'))); ul.append(li); }); if (!(items || []).length) ul.append(make('li', 'empty', none || 'אין משהו מיוחד היום.')); };
   rows('today-list', d.today);
   rows('games', d.games, 'היום אין משחקים של מכבי ת"א או בית"ר.');
   el('p-gtoday').textContent = 'אין משחקים היום';
